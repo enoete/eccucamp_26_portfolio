@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Portfolio Layout Mock — ECCU GenAI Camp 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0a0f;color:#e8e8e8;font-family:'Inter',sans-serif;min-height:100vh;padding:24px 28px}
+h1{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;margin-bottom:4px;letter-spacing:1px}
+.subtitle{font-family:'Space Mono',monospace;font-size:10px;color:#555;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.tab{padding:7px 16px;border-radius:20px;border:1px solid rgba(255,255,255,0.1);font-size:11px;font-weight:600;cursor:pointer;transition:all 0.2s;font-family:'Space Mono',monospace;letter-spacing:0.5px;text-transform:uppercase;color:#666;background:transparent}
+.tab.active{background:#00C9B1;color:#0a0a0f;border-color:#00C9B1}
+.tab:not(.active):hover{color:#e8e8e8;border-color:rgba(255,255,255,0.25)}
+
+/* Page wrapper */
+.page-wrap{display:none}
+.page-wrap.active{display:block}
+
+/* The mock portfolio page */
+.portfolio-page{
+  background:#13131f;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.06);
+  width:100%;
+  max-width:960px;
+  margin:0 auto;
+  aspect-ratio:16/9;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* Annotation boxes */
+.ann{
+  position:absolute;
+  background:rgba(0,201,177,0.07);
+  border:1px dashed rgba(0,201,177,0.35);
+  border-radius:6px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  font-size:10px;
+  color:#00c9b1;
+  font-family:'Space Mono',monospace;
+  padding:6px 8px;
+  line-height:1.5;
+  cursor:default;
+  transition:background 0.15s;
+}
+.ann:hover{background:rgba(0,201,177,0.14)}
+.ann .icon{font-size:18px;margin-bottom:4px}
+.ann .tag{font-size:8px;letter-spacing:1px;text-transform:uppercase;color:#555;margin-top:3px}
+
+/* Guide section */
+.guide{max-width:960px;margin:16px auto 40px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gc{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:14px 16px}
+.gc-title{font-size:12px;font-weight:600;color:#fff;margin-bottom:6px}
+.gc-text{font-size:11px;color:#888;line-height:1.75}
+.gc-text strong{color:#ccc}
+</style>
+</head>
+<body>
+
+<h1>Portfolio Layout Mock</h1>
+<div class="subtitle">How your Canva portfolio could look today — each student's own work</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="show(0)">Page 1 — You</div>
+  <div class="tab" onclick="show(1)">Page 2 — Moodboard</div>
+  <div class="tab" onclick="show(2)">Page 3 — The World</div>
+  <div class="tab" onclick="show(3)">Page 4 — Storyboard</div>
+  <div class="tab" onclick="show(4)">Page 5 — Week 2 Assets</div>
+</div>
+
+<!-- ═══════════════════════ PAGE 1 ═══════════════════════ -->
+<div class="page-wrap active" id="p0">
+<div class="portfolio-page">
+  <!-- bg -->
+  <div style="position:absolute;inset:0;background:linear-gradient(140deg,#0f0f1c 0%,#13131f 55%,#0b0e17 100%)"></div>
+  <!-- top accent bar — student chooses any colour they like -->
+  <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#00C9B1,#5a8fe6,#FFD100)"></div>
+
+  <!-- LEFT — identity block -->
+  <div style="position:absolute;left:5%;top:10%;width:42%;bottom:10%;display:flex;flex-direction:column;justify-content:center;gap:10px">
+    <div class="ann" style="position:relative;width:100%;padding:10px 14px;text-align:left;align-items:flex-start">
+      <div class="tag">your name</div>
+      <div style="font-size:14px;color:#fff;margin-top:2px">First Name Last Name</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div class="ann" style="position:relative;flex:1;padding:8px">
+        <div class="tag">island</div>
+        <div style="font-size:12px;color:#fff;margin-top:2px">St. Kitts</div>
+      </div>
+      <div class="ann" style="position:relative;flex:1;padding:8px">
+        <div class="tag">team</div>
+        <div style="font-size:12px;color:#fff;margin-top:2px">Team Name</div>
+      </div>
+    </div>
+    <div style="position:relative;width:100%;padding:10px 14px;background:rgba(0,201,177,0.07);border:1px dashed rgba(0,201,177,0.35);border-radius:6px;min-height:70px">
+      <div style="font-family:'Space Mono',monospace;font-size:8px;letter-spacing:1px;text-transform:uppercase;color:#555;margin-bottom:6px">your creative sentence — about you</div>
+      <div id="cd-display" style="font-size:11px;color:#ccc;line-height:1.6;font-style:italic;transition:opacity 0.3s">"A Caribbean visual storyteller who turns briefs into brand films using AI, culture, and cinematic instinct."</div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <div class="ann" style="position:relative;padding:5px 12px;border-radius:16px;font-size:9px">Feeling Word 1</div>
+      <div class="ann" style="position:relative;padding:5px 12px;border-radius:16px;font-size:9px">Feeling Word 2</div>
+      <div class="ann" style="position:relative;padding:5px 12px;border-radius:16px;font-size:9px">Feeling Word 3</div>
+    </div>
+    <div class="ann" style="position:relative;width:100%;padding:8px 14px;text-align:left;align-items:flex-start">
+      <div class="tag">tools used — week 1 & 2</div>
+      <div style="font-size:10px;color:#888;margin-top:3px">Claude · OpenArt · Suno · ElevenLabs · CapCut · OpenArt Video</div>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div style="position:absolute;left:49%;top:8%;bottom:8%;width:1px;background:rgba(255,255,255,0.06)"></div>
+
+  <!-- RIGHT — hero image -->
+  <div style="position:absolute;left:51%;top:8%;right:4%;bottom:8%;display:flex;flex-direction:column;gap:8px">
+    <div class="ann" style="position:relative;flex:1;width:100%">
+      <div class="icon">🎬</div>
+      <div>Hero image</div>
+      <div class="tag">best generated concept image — your production style</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <div class="ann" style="position:relative;flex:1;padding:10px 6px">
+        <div style="font-size:11px">🎨</div>
+        <div style="font-size:9px">Colour 1</div>
+      </div>
+      <div class="ann" style="position:relative;flex:1;padding:10px 6px">
+        <div style="font-size:11px">🎨</div>
+        <div style="font-size:9px">Colour 2</div>
+      </div>
+      <div class="ann" style="position:relative;flex:1;padding:10px 6px">
+        <div style="font-size:11px">🎨</div>
+        <div style="font-size:9px">Colour 3</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;bottom:10px;right:16px;font-family:'Bebas Neue',sans-serif;font-size:36px;color:rgba(255,255,255,0.04)">01</div>
+</div>
+<div class="guide">
+  <div class="gc">
+    <div class="gc-title">The creative sentence is about YOU — not the project</div>
+    <div class="gc-text">This sentence is your professional identity. A future employer, a client, a collaborator reads it and immediately understands what kind of creative you are and what you bring. It is not a description of the film you made for the camp. It is a description of <strong>you as a storyteller and creative professional.</strong><br><br>Click through the examples to see different approaches:</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-top:10px" id="examples-box">
+      <div onclick="setEx(0)" class="ex-pill active-ex" style="padding:7px 10px;background:rgba(0,201,177,0.1);border:1px solid rgba(0,201,177,0.3);border-radius:6px;cursor:pointer;font-size:10px;color:#ccc;line-height:1.5;font-style:italic;transition:background 0.15s">"A Caribbean visual storyteller who turns briefs into brand films using AI, culture, and cinematic instinct."</div>
+      <div onclick="setEx(1)" class="ex-pill" style="padding:7px 10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:6px;cursor:pointer;font-size:10px;color:#888;line-height:1.5;font-style:italic;transition:background 0.15s">"A sound designer and film scorer from St. Kitts, building authentic Caribbean audio identities for brands."</div>
+      <div onclick="setEx(2)" class="ex-pill" style="padding:7px 10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:6px;cursor:pointer;font-size:10px;color:#888;line-height:1.5;font-style:italic;transition:background 0.15s">"A motion and video artist from Dominica who brings still images to life using AI generation and real movement."</div>
+      <div onclick="setEx(3)" class="ex-pill" style="padding:7px 10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:6px;cursor:pointer;font-size:10px;color:#888;line-height:1.5;font-style:italic;transition:background 0.15s">"A creative director from Anguilla who uses AI tools to produce cinematic brand content that feels genuinely Caribbean."</div>
+      <div onclick="setEx(4)" class="ex-pill" style="padding:7px 10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:6px;cursor:pointer;font-size:10px;color:#888;line-height:1.5;font-style:italic;transition:background 0.15s">"An AI-powered storyteller from Grenada, specialising in educational animation that makes complex ideas feel simple and human."</div>
+      <div onclick="setEx(5)" class="ex-pill" style="padding:7px 10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);border-radius:6px;cursor:pointer;font-size:10px;color:#888;line-height:1.5;font-style:italic;transition:background 0.15s">"A film producer and prompt engineer from Antigua, building the next generation of Caribbean brand storytelling."</div>
+    </div>
+  </div>
+  <div class="gc">
+    <div class="gc-title">What the sentence should contain</div>
+    <div class="gc-text">The best creative sentences have three parts working together:<br><br>
+    <strong>What you do</strong> — visual storyteller, sound designer, motion artist, creative director, film producer. Not "student." Not "GenAI camper." A professional title you are already earning.<br><br>
+    <strong>Where you are from</strong> — your island. This is not background detail — it is a differentiator. There are thousands of video editors. There are very few Caribbean visual storytellers who understand the culture from the inside.<br><br>
+    <strong>What makes you different</strong> — the specific combination of skills, perspective, or approach that is yours. AI tools + Caribbean cultural knowledge + cinematic instinct is a genuinely rare combination. Name it.<br><br>
+    <strong>Write it in the first or third person. Keep it one sentence. Read it out loud — if it sounds like a corporate bio, rewrite it.</strong></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════════════════ PAGE 2 ═══════════════════════ -->
+<div class="page-wrap" id="p1">
+<div class="portfolio-page">
+  <div style="position:absolute;inset:0;background:linear-gradient(140deg,#0f0f1c 0%,#13131f 55%,#0b0e17 100%)"></div>
+  <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#00C9B1,#5a8fe6,#FFD100)"></div>
+
+  <!-- Page label -->
+  <div style="position:absolute;top:5%;left:5%;font-family:'Bebas Neue',sans-serif;font-size:clamp(14px,2vw,28px);color:rgba(255,255,255,0.12);letter-spacing:3px">MOODBOARD</div>
+
+  <!-- Image grid — hero left, 4 smaller right -->
+  <div style="position:absolute;top:15%;left:5%;right:5%;height:60%;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:7px">
+    <div class="ann" style="position:relative;grid-column:1;grid-row:1/3;height:100%">
+      <div class="icon">🖼️</div>
+      <div>Hero mood image</div>
+      <div class="tag">sets the tone — the one image that captures everything</div>
+    </div>
+    <div class="ann" style="position:relative">
+      <div style="font-size:14px">🎨</div>
+      <div style="font-size:9px">Colour world</div>
+    </div>
+    <div class="ann" style="position:relative">
+      <div style="font-size:14px">🏙️</div>
+      <div style="font-size:9px">Location feel</div>
+    </div>
+    <div class="ann" style="position:relative">
+      <div style="font-size:14px">👤</div>
+      <div style="font-size:9px">Character energy</div>
+    </div>
+    <div class="ann" style="position:relative">
+      <div style="font-size:14px">✨</div>
+      <div style="font-size:9px">Visual texture</div>
+    </div>
+  </div>
+
+  <!-- Client feedback bar -->
+  <div style="position:absolute;bottom:5%;left:5%;right:5%;display:flex;align-items:stretch;gap:10px">
+    <div style="width:3px;border-radius:2px;background:#00C9B1;flex-shrink:0"></div>
+    <div class="ann" style="position:relative;flex:1;min-height:44px;text-align:left;align-items:flex-start;padding:8px 12px;border-color:rgba(0,201,177,0.3);background:rgba(0,201,177,0.04)">
+      <div class="tag">client feedback from meeting 1</div>
+      <div style="font-size:10px;color:#ccc;margin-top:3px;font-style:italic">"What did the client say about your direction? One sentence. Their words matter here."</div>
+    </div>
+  </div>
+
+  <div style="position:absolute;bottom:10px;right:16px;font-family:'Bebas Neue',sans-serif;font-size:36px;color:rgba(255,255,255,0.04)">02</div>
+</div>
+<div class="guide">
+  <div class="gc"><div class="gc-title">What belongs on Page 2</div><div class="gc-text">Five or six images that capture the visual world you proposed to the client. One large hero image that sets the tone — then smaller images covering the colour world, the feeling of the location, the energy of the characters you imagined, and the visual texture or style you are going for.<br><br><strong>These should not be random — every image should explain a creative decision.</strong></div></div>
+  <div class="gc"><div class="gc-title">The client feedback note</div><div class="gc-text">At the bottom — one line from Meeting 1. What did the client say about your moodboard? Even "they loved it" is worth noting. More useful: <strong>"Client asked to make the tone warmer — less cold and corporate."</strong> That note shows your portfolio is a living production document, not a static submission.</div></div>
+</div>
+</div>
+
+<!-- ═══════════════════════ PAGE 3 ═══════════════════════ -->
+<div class="page-wrap" id="p2">
+<div class="portfolio-page">
+  <div style="position:absolute;inset:0;background:linear-gradient(140deg,#0f0f1c 0%,#13131f 55%,#0b0e17 100%)"></div>
+  <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#00C9B1,#5a8fe6,#FFD100)"></div>
+
+  <div style="position:absolute;top:5%;left:5%;font-family:'Bebas Neue',sans-serif;font-size:clamp(14px,2vw,28px);color:rgba(255,255,255,0.12);letter-spacing:3px">THE WORLD</div>
+
+  <!-- Hero location + two smaller -->
+  <div style="position:absolute;top:15%;left:5%;right:5%;height:50%;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:7px">
+    <div class="ann" style="position:relative;grid-column:1;grid-row:1/3;height:100%">
+      <div class="icon">📍</div>
+      <div>Hero location or scene image</div>
+      <div class="tag">real photo OR strongest OpenArt environment image</div>
+    </div>
+    <div class="ann" style="position:relative">
+      <div style="font-size:14px">🏢</div>
+      <div style="font-size:9px">Interior detail</div>
+    </div>
+    <div class="ann" style="position:relative">
+      <div style="font-size:14px">🌅</div>
+      <div style="font-size:9px">Exterior / establishing</div>
+    </div>
+  </div>
+
+  <!-- Location name + rationale -->
+  <div style="position:absolute;top:68%;left:5%;right:5%;bottom:5%;display:flex;gap:14px;align-items:flex-start">
+    <div style="flex:2;display:flex;flex-direction:column;gap:6px">
+      <div class="ann" style="position:relative;width:100%;padding:8px 12px;text-align:left;align-items:flex-start;border-color:rgba(255,255,255,0.15);background:rgba(255,255,255,0.03)">
+        <div class="tag">setting or location name</div>
+        <div style="font-size:12px;color:#fff;margin-top:2px">The place where the story lives</div>
+      </div>
+      <div class="ann" style="position:relative;width:100%;padding:8px 12px;text-align:left;align-items:flex-start;flex:1">
+        <div class="tag">why this world for this story?</div>
+        <div style="font-size:10px;color:#ccc;margin-top:3px;font-style:italic">"One sentence. What happens in this environment that matters to the film?"</div>
+      </div>
+    </div>
+    <div style="flex:1">
+      <div class="ann" style="position:relative;width:100%;height:100%;flex-direction:column;gap:4px">
+        <div style="font-size:14px">🎞️</div>
+        <div style="font-size:9px">Storyboard panel that uses this location</div>
+        <div class="tag">which scene? which panel?</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="position:absolute;bottom:10px;right:16px;font-family:'Bebas Neue',sans-serif;font-size:36px;color:rgba(255,255,255,0.04)">03</div>
+</div>
+<div class="guide">
+  <div class="gc"><div class="gc-title">What belongs on Page 3</div><div class="gc-text">The visual world your film lives in. Use real photos if you have them — the actual place, building, or environment. Use strong OpenArt scene images if not. Name the location. Write one sentence explaining why this environment connects to the story you are telling.<br><br>Connect it to a specific storyboard panel — which scene does this location appear in?</div></div>
+  <div class="gc"><div class="gc-title">Don't overthink the page number</div><div class="gc-text">This content doesn't have to live on Page 3. <strong>What matters is that it exists somewhere in the portfolio</strong> — the visual world, the location rationale, the connection to the storyboard. Put it wherever it flows naturally for you. Portfolios are personal — there is no single right structure.</div></div>
+</div>
+</div>
+
+<!-- ═══════════════════════ PAGE 4 ═══════════════════════ -->
+<div class="page-wrap" id="p3">
+<div class="portfolio-page">
+  <div style="position:absolute;inset:0;background:linear-gradient(140deg,#0f0f1c 0%,#13131f 55%,#0b0e17 100%)"></div>
+  <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#00C9B1,#5a8fe6,#FFD100)"></div>
+
+  <div style="position:absolute;top:5%;left:5%;font-family:'Bebas Neue',sans-serif;font-size:clamp(14px,2vw,28px);color:rgba(255,255,255,0.12);letter-spacing:3px">STORYBOARD</div>
+
+  <!-- 6 storyboard panels -->
+  <div style="position:absolute;top:15%;left:5%;right:5%;height:52%;display:grid;grid-template-columns:repeat(6,1fr);gap:6px">
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:3px;padding:5px">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:#00c9b1">WS</div>
+      <div style="font-size:9px">Opening<br>scene</div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;margin-top:auto">4s</div>
+    </div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:3px;padding:5px">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:#00c9b1">MS</div>
+      <div style="font-size:9px">Character<br>intro</div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;margin-top:auto">6s</div>
+    </div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:3px;padding:5px">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:#00c9b1">CU</div>
+      <div style="font-size:9px">Key<br>moment</div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;margin-top:auto">8s</div>
+    </div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:3px;padding:5px">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:#00c9b1">MS</div>
+      <div style="font-size:9px">Service<br>scene</div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;margin-top:auto">6s</div>
+    </div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:3px;padding:5px">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:#00c9b1">WS</div>
+      <div style="font-size:9px">B-roll<br>cutaway</div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;margin-top:auto">4s</div>
+    </div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:3px;padding:5px">
+      <div style="font-family:'Space Mono',monospace;font-size:10px;color:#00c9b1">CU</div>
+      <div style="font-size:9px">Logo<br>close</div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;margin-top:auto">4s</div>
+    </div>
+  </div>
+
+  <!-- VO script strip -->
+  <div style="position:absolute;top:70%;left:5%;right:5%;height:11%">
+    <div class="ann" style="position:relative;width:100%;height:100%;flex-direction:row;justify-content:flex-start;gap:10px;padding:0 12px;text-align:left;align-items:center">
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#00c9b1;white-space:nowrap;letter-spacing:1px;text-transform:uppercase">VO</div>
+      <div style="font-size:9px;color:#888;font-style:italic">One line of voiceover script per panel — shown underneath each frame</div>
+    </div>
+  </div>
+
+  <!-- Bottom stats -->
+  <div style="position:absolute;bottom:5%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center">
+    <div style="font-family:'Space Mono',monospace;font-size:9px;color:#444">Production style: <span style="color:#00C9B1">Your locked restyle style</span></div>
+    <div style="font-family:'Space Mono',monospace;font-size:9px;color:#444">Film duration: <span style="color:#00C9B1">~3 min</span></div>
+  </div>
+
+  <div style="position:absolute;bottom:10px;right:16px;font-family:'Bebas Neue',sans-serif;font-size:36px;color:rgba(255,255,255,0.04)">04</div>
+</div>
+<div class="guide">
+  <div class="gc"><div class="gc-title">What belongs on Page 4</div><div class="gc-text">Your complete storyboard. Export it as one image from wherever you built it and drop it in full width, or lay out individual panel thumbnails. Each panel should show the shot type (WS / MS / CU / POV) and the VO timing in seconds. The voiceover script sits below each panel.<br><br>This is the page where the client sees the whole film structure at a glance.</div></div>
+  <div class="gc"><div class="gc-title">Labels make the difference</div><div class="gc-text">Shot type labels (WS, MS, CU) show you thought about cinematography — not just image generation. Timing labels show you thought about pacing and audio. <strong>A storyboard with labelled shot types and VO timing is a professional document. One without is just a set of images.</strong> Note your production style and total duration at the bottom.</div></div>
+</div>
+</div>
+
+<!-- ═══════════════════════ PAGE 5 ═══════════════════════ -->
+<div class="page-wrap" id="p4">
+<div class="portfolio-page">
+  <div style="position:absolute;inset:0;background:linear-gradient(140deg,#0f0f1c 0%,#13131f 55%,#0b0e17 100%)"></div>
+  <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#00C9B1,#5a8fe6,#FFD100)"></div>
+
+  <div style="position:absolute;top:5%;left:5%;font-family:'Bebas Neue',sans-serif;font-size:clamp(14px,2vw,28px);color:rgba(255,255,255,0.12);letter-spacing:3px">WEEK 2 ASSETS</div>
+
+  <!-- Top row: video clip + score + VO -->
+  <div style="position:absolute;top:15%;left:5%;right:5%;height:34%;display:grid;grid-template-columns:2fr 1fr 1fr;gap:7px">
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:4px">
+      <div class="icon">🎬</div>
+      <div>Best video clip</div>
+      <div class="tag">screenshot + clickable link · note which scene</div>
+    </div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:4px">
+      <div class="icon">🎵</div>
+      <div>Suno score</div>
+      <div class="tag">screenshot + link · note instruments</div>
+    </div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:4px">
+      <div class="icon">🎤</div>
+      <div>ElevenLabs VO</div>
+      <div class="tag">script text + link · note voice choice</div>
+    </div>
+  </div>
+
+  <!-- Middle row: audio master + 2 more concept images -->
+  <div style="position:absolute;top:52%;left:5%;right:5%;height:27%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px">
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:3px">
+      <div style="font-size:14px">🎧</div>
+      <div style="font-size:9px">Audio master</div>
+      <div class="tag">CapCut timeline · 5 layers labelled · link</div>
+    </div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:3px">
+      <div style="font-size:14px">🖼️</div>
+      <div style="font-size:9px">Concept image 2</div>
+      <div class="tag">scene name · which panel</div>
+    </div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:3px">
+      <div style="font-size:14px">🖼️</div>
+      <div style="font-size:9px">Concept image 3</div>
+      <div class="tag">scene name · which panel</div>
+    </div>
+  </div>
+
+  <!-- Locked restyle prompt -->
+  <div style="position:absolute;bottom:5%;left:5%;right:5%">
+    <div class="ann" style="position:relative;width:100%;min-height:34px;flex-direction:row;text-align:left;align-items:center;padding:6px 14px;gap:10px;border-color:rgba(0,201,177,0.4);background:rgba(0,201,177,0.05)">
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#00c9b1;white-space:nowrap;letter-spacing:1px">🔒 LOCKED RESTYLE PROMPT</div>
+      <div style="font-family:'Space Mono',monospace;font-size:9px;color:#666;font-style:italic">"Cinematic brand film, shallow depth of field, warm Caribbean colour grade, photorealistic..."</div>
+    </div>
+  </div>
+
+  <div style="position:absolute;bottom:10px;right:16px;font-family:'Bebas Neue',sans-serif;font-size:36px;color:rgba(255,255,255,0.04)">05</div>
+</div>
+<div class="guide">
+  <div class="gc"><div class="gc-title">What belongs on Page 5</div><div class="gc-text">Everything from Week 2 in one place. Your strongest video clip (screenshot + link). Your Suno score (screenshot + link + note which instruments and why). Your ElevenLabs VO (the script text + link + which voice you chose and why). Your CapCut audio master (timeline screenshot showing all five layers labelled). Two more concept images labelled by scene. The locked restyle prompt pinned at the bottom.</div></div>
+  <div class="gc"><div class="gc-title">This is your strongest page</div><div class="gc-text">Motion, audio, and video all in one place. <strong>Write one sentence under each asset explaining the WHY behind it</strong> — why those instruments, why that voice, why that restyle style. The reasoning is what separates a portfolio from a file dump. Anyone who opens this page should understand the creative decisions without asking you a single question.</div></div>
+</div>
+</div>
+
+<script>
+const examples = [
+  '"A Caribbean visual storyteller who turns briefs into brand films using AI, culture, and cinematic instinct."',
+  '"A sound designer and film scorer from St. Kitts, building authentic Caribbean audio identities for brands."',
+  '"A motion and video artist from Dominica who brings still images to life using AI generation and real movement."',
+  '"A creative director from Anguilla who uses AI tools to produce cinematic brand content that feels genuinely Caribbean."',
+  '"An AI-powered storyteller from Grenada, specialising in educational animation that makes complex ideas feel simple and human."',
+  '"A film producer and prompt engineer from Antigua, building the next generation of Caribbean brand storytelling."'
+];
+
+function setEx(idx){
+  const display = document.getElementById('cd-display');
+  if(display){ display.style.opacity='0'; setTimeout(()=>{ display.textContent=examples[idx]; display.style.opacity='1'; },180); }
+  document.querySelectorAll('.ex-pill').forEach((p,i)=>{
+    if(i===idx){
+      p.style.background='rgba(0,201,177,0.1)';
+      p.style.borderColor='rgba(0,201,177,0.3)';
+      p.style.color='#ccc';
+    } else {
+      p.style.background='rgba(255,255,255,0.03)';
+      p.style.borderColor='rgba(255,255,255,0.08)';
+      p.style.color='#888';
+    }
+  });
+}
+
+function show(idx){
+  document.querySelectorAll('.page-wrap').forEach((p,i)=>p.classList.toggle('active',i===idx));
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.toggle('active',i===idx);
+    t.style.background = i===idx ? '#00C9B1' : 'transparent';
+    t.style.color = i===idx ? '#0a0a0f' : '#666';
+    t.style.borderColor = i===idx ? '#00C9B1' : 'rgba(255,255,255,0.1)';
+  });
+}
+</script>
+</body>
+</html>
