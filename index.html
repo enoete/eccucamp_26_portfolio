@@ -26,6 +26,11 @@ h1{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;margin-bottom:4
 .gc-text{font-size:11px;color:#888;line-height:1.75}
 .gc-text strong{color:#ccc}
 .ex-pill{padding:7px 10px;border-radius:6px;cursor:pointer;font-size:10px;line-height:1.5;font-style:italic;transition:all 0.15s;margin-bottom:5px}
+.sbar-row{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.sbar-label{font-family:'Space Mono',monospace;font-size:8px;color:#888;width:76px;flex-shrink:0;text-align:right;text-transform:uppercase;letter-spacing:0.5px}
+.sbar-track{flex:1;height:5px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden}
+.sbar-fill{height:100%;border-radius:3px;transition:width 0.6s ease}
+.sbar-pct{font-family:'Space Mono',monospace;font-size:8px;color:#555;width:24px;text-align:right}
 </style>
 </head>
 <body>
@@ -69,6 +74,15 @@ h1{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;margin-bottom:4
       <div id="cd-display" style="font-size:10px;color:#ccc;line-height:1.6;font-style:italic;transition:opacity 0.25s">"A Caribbean visual storyteller who turns briefs into brand films using AI, culture, and cinematic instinct."</div>
     </div>
     <!-- Contact / links -->
+    <!-- Soft skills bars -->
+    <div style="position:relative;width:100%;padding:8px 10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:6px">
+      <div style="font-family:'Space Mono',monospace;font-size:7px;letter-spacing:1px;text-transform:uppercase;color:#555;margin-bottom:7px">skills</div>
+      <div class="sbar-row"><span class="sbar-label">Creativity</span><div class="sbar-track"><div class="sbar-fill" style="width:90%;background:linear-gradient(90deg,#00C9B1,#5a8fe6)"></div></div><span class="sbar-pct">90</span></div>
+      <div class="sbar-row"><span class="sbar-label">Communication</span><div class="sbar-track"><div class="sbar-fill" style="width:80%;background:linear-gradient(90deg,#00C9B1,#5a8fe6)"></div></div><span class="sbar-pct">80</span></div>
+      <div class="sbar-row"><span class="sbar-label">Organisation</span><div class="sbar-track"><div class="sbar-fill" style="width:75%;background:linear-gradient(90deg,#00C9B1,#5a8fe6)"></div></div><span class="sbar-pct">75</span></div>
+      <div class="sbar-row"><span class="sbar-label">Collaboration</span><div class="sbar-track"><div class="sbar-fill" style="width:85%;background:linear-gradient(90deg,#00C9B1,#5a8fe6)"></div></div><span class="sbar-pct">85</span></div>
+      <div class="sbar-row"><span class="sbar-label">Storytelling</span><div class="sbar-track"><div class="sbar-fill" style="width:88%;background:linear-gradient(90deg,#00C9B1,#5a8fe6)"></div></div><span class="sbar-pct">88</span></div>
+    </div>
     <div class="ann" style="position:relative;width:100%;padding:7px 10px;text-align:left;align-items:flex-start">
       <div class="tag">contact & links</div>
       <div style="font-size:10px;color:#888;margin-top:2px">email · LinkedIn · portfolio URL · island</div>
@@ -347,88 +361,142 @@ h1{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;margin-bottom:4
   <div style="position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#00C9B1,#5a8fe6,#c3a0d9)"></div>
   <div style="position:absolute;top:5%;left:5%;font-family:'Bebas Neue',sans-serif;font-size:clamp(14px,2vw,28px);color:rgba(255,255,255,0.1);letter-spacing:3px">TOOLS & SKILLS</div>
 
-  <!-- Tool grid — all tools from Day 1 to now -->
+  <!-- Tool grid — all tools from Day 1 to now, with proficiency bars -->
   <div style="position:absolute;top:14%;left:5%;right:5%;height:62%;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:7px">
-
-    <!-- Row 1 — Ideation & Image -->
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🤖</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Claude AI</div>
-      <div class="tag">brief · prompt · script</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🤖</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Claude AI</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">brief · prompt · script</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:88%;height:100%;background:linear-gradient(90deg,#00C9B1,#5a8fe6);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">88%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🎨</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">OpenArt Image</div>
-      <div class="tag">concept generation</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🎨</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">OpenArt Image</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">concept generation</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:82%;height:100%;background:linear-gradient(90deg,#00C9B1,#5a8fe6);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">82%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">📐</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Canva</div>
-      <div class="tag">portfolio · design</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">📐</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Canva</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">portfolio · design</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:85%;height:100%;background:linear-gradient(90deg,#00C9B1,#5a8fe6);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">85%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🧊</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Meshy AI</div>
-      <div class="tag">3D asset generation</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🧊</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Meshy AI</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">3D asset generation</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:65%;height:100%;background:linear-gradient(90deg,#5a8fe6,#c3a0d9);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">65%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">📱</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Polycam</div>
-      <div class="tag">3D location capture</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">📱</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Polycam</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">3D location capture</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:70%;height:100%;background:linear-gradient(90deg,#5a8fe6,#c3a0d9);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">70%</div>
     </div>
-
-    <!-- Row 2 — Audio -->
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🎵</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Suno AI</div>
-      <div class="tag">film scoring · jingles</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🎵</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Suno AI</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">film scoring · jingles</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:80%;height:100%;background:linear-gradient(90deg,#FFD100,#00C9B1);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">80%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🎤</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">ElevenLabs</div>
-      <div class="tag">voiceover · SFX</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🎤</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">ElevenLabs</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">voiceover · SFX</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:78%;height:100%;background:linear-gradient(90deg,#FFD100,#00C9B1);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">78%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🔊</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Freesound</div>
-      <div class="tag">SFX library</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🔊</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Freesound</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">SFX library</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:72%;height:100%;background:linear-gradient(90deg,#FFD100,#00C9B1);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">72%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🔉</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Magnific Audio</div>
-      <div class="tag">SFX generation</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🔉</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Magnific Audio</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">SFX generation</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:68%;height:100%;background:linear-gradient(90deg,#FFD100,#00C9B1);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">68%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🎧</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">CapCut</div>
-      <div class="tag">audio layering · edit</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🎧</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">CapCut</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">audio layering · edit</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:75%;height:100%;background:linear-gradient(90deg,#FFD100,#00C9B1);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">75%</div>
     </div>
-
-    <!-- Row 3 — Video & Motion -->
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🕺</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">OpenArt Video</div>
-      <div class="tag">motion sync · restyle</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🕺</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">OpenArt Video</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">motion sync · restyle</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:76%;height:100%;background:linear-gradient(90deg,#c3a0d9,#5a8fe6);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">76%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">💃</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Plask.ai</div>
-      <div class="tag">motion capture</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">💃</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Plask.ai</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">motion capture</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:62%;height:100%;background:linear-gradient(90deg,#c3a0d9,#5a8fe6);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">62%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🎭</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Lip Sync</div>
-      <div class="tag">character voice sync</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🎭</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Lip Sync</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">character voice sync</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:74%;height:100%;background:linear-gradient(90deg,#c3a0d9,#5a8fe6);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">74%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">🌆</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Replace BG</div>
-      <div class="tag">scene replacement</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">🌆</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Replace BG</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">scene replacement</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:78%;height:100%;background:linear-gradient(90deg,#c3a0d9,#5a8fe6);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">78%</div>
     </div>
-    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:2px;padding:6px">
-      <div style="font-size:14px">✨</div>
-      <div style="font-size:9px;color:#fff;font-weight:600">Restyle Video</div>
-      <div class="tag">cinematic · 2D · 3D</div>
+    <div class="ann" style="position:relative;height:100%;flex-direction:column;gap:1px;padding:5px 6px;justify-content:flex-start">
+      <div style="font-size:13px;margin-bottom:1px">✨</div>
+      <div style="font-size:9px;color:#fff;font-weight:600;line-height:1.2">Restyle Video</div>
+      <div style="font-family:'Space Mono',monospace;font-size:7px;color:#555;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px">cinematic · 2D · 3D</div>
+      <div style="width:100%;height:4px;background:rgba(255,255,255,0.08);border-radius:2px;overflow:hidden;margin-top:auto">
+        <div style="width:80%;height:100%;background:linear-gradient(90deg,#c3a0d9,#5a8fe6);border-radius:2px"></div>
+      </div>
+      <div style="font-family:'Space Mono',monospace;font-size:8px;color:#555;text-align:right;width:100%;margin-top:1px">80%</div>
     </div>
   </div>
 
@@ -448,12 +516,12 @@ h1{font-family:'Bebas Neue',sans-serif;font-size:32px;color:#fff;margin-bottom:4
 </div>
 <div class="guide">
   <div class="gc">
-    <div class="gc-title">Every tool you used — all 15</div>
-    <div class="gc-text">This page shows the full range of your technical capability. Three rows: ideation and image generation (Claude, OpenArt Image, Canva, Meshy, Polycam), audio (Suno, ElevenLabs, Freesound, Magnific Audio, CapCut), video and motion (OpenArt Video, Plask.ai, Lip Sync, Replace Background, Restyle Video).<br><br>No camp jargon. No week numbers. Just tools and what you used them for. <strong>This is a professional tools list — it would sit comfortably on any creative's CV or agency profile.</strong></div>
+    <div class="gc-title">The proficiency bars — be honest, not modest</div>
+    <div class="gc-text">Each tool card on the page gets a proficiency bar — you set the percentage yourself. The bar is not graded. It is a self-assessment that tells a future employer or collaborator where you are strongest and where you are still growing.<br><br><strong>Honesty is more impressive than claiming 100% on everything.</strong> A student who rates themselves 70% on OpenArt Video and 90% on Suno is telling a specific story about their strengths. Someone who marks everything 95% looks like they haven't thought about it.<br><br>The percentage appears below the tool name on each card. Set it truthfully. Update it as you grow.</div>
   </div>
   <div class="gc">
-    <div class="gc-title">The skills tags</div>
-    <div class="gc-text">At the bottom — your skills as a creative professional, not as a student. Brand Film Direction. Film Scoring. Sound Design. AI Video Generation. Motion Capture. Prompt Engineering. Caribbean Cultural Context.<br><br>That last one is <strong>the differentiator that no portfolio from London, New York, or Lagos can replicate.</strong> You understand Caribbean music, sound, place, and people from the inside. Name it explicitly. It is a skill.</div>
+    <div class="gc-title">How to add proficiency bars in Canva</div>
+    <div class="gc-text">Use a rectangle shape for the track — dark background, narrow height. Then a second rectangle on top for the fill — your accent colour, width set to the percentage. Group them. Duplicate across all 15 tools. Add the percentage as a text label.<br><br>Or use Canva's built-in progress bar element — search "progress" in Elements. It is faster and cleaner. Just adjust the fill percentage and colour for each tool.<br><br><strong>The soft skills bars on Page 1 work the same way</strong> — five skills, each with a bar you set yourself: Creativity, Communication, Organisation, Collaboration, Storytelling. These are the qualities any client or employer screens for before they ever look at your technical skills.</div>
   </div>
 </div>
 </div>
